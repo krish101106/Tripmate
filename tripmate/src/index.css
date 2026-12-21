@@ -1,1 +1,24 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 @import "tailwindcss";
+@theme {
+ --font-sans: 'Inter Variable',sans-serif;
+ --font-display: 'Plus Jakarta Sans Variable',sans-serif;
+ --color-brand:#184e3d;
+ --color-ink:#202923;
+ --color-muted:#606962;
+ --color-mist:#e8eee9;
+ --color-line:#dde3df;
+}
+@layer base {
+ h1,h2,h3 {@apply font-display font-bold tracking-tight text-balance}
+ h1 {@apply text-3xl md:text-4xl}
+ h2 {@apply text-2xl}
+ button,select,summary {@apply cursor-pointer}
+ button,a {@apply transition-colors}
+ :focus-visible {@apply outline-2 outline-brand outline-offset-2}
+ input,select {min-width:0}
+}
+@utility wrap-page {@apply mx-auto w-[90%] max-w-[1392px];}
+@utility field {@apply block w-full rounded-xl border border-line bg-white p-3 text-base font-normal;}
+@utility panels {@apply rounded-3xl border border-line bg-white p-6 md:p-8;}

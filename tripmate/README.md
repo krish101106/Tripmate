@@ -1,16 +1,22 @@
-# React + Vite
+# TripMate
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Explore 12 Indian destinations, customise a solo itinerary or plan a group trip. The frontend uses React, Vite, Tailwind CSS and React Router.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12 or later. From this directory run:
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite. Run `npm run build` for a production bundle, `npm run preview` to serve it and `npm run lint` for code checks. Configure deployed hosts to serve index.html for React Router routes.
 
-## Expanding the Oxlint configuration
+## Data and persistence
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Destination templates live in src/data/templates.js. Sample groups and their proposed departures live in src/data/mockGroups.js and src/data/groupDepartures.js. The services in src/services provide local data access. VITE_API_BASE_URL reserves the API base URL for future integration.
+
+Choosing a travel mode creates a local draft. Save Draft commits edits. Find Travel Companions also saves edits before switching modes. My Trips supports reopening and deleting plans. Published demo groups appear in this browser’s group discovery. Clearing site storage removes local plans and saved destinations. Authentication forms validate example input locally.
+
+Destination images and fonts ship with the app. Photo credits and licences are listed in public/credits.txt.
